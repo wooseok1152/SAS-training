@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_means_class_result",
+  "source_file": "test.sas",
+  "source_blob_sha": "4e75cc03541bce8b8ed2719f9486f228ac16d37e",
+  "source_commit": "a80ef2b28386a99aebec078171420c31e729c156",
+  "notes": "Fragment of test.sas, statements unchanged; file re-encoded from CP949 to UTF-8 so the Korean titles/comments read correctly; inline CARDS data used as-is."
+}

@@ -1,0 +1,40 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          DATA Work.RESULT;
+5          	/*	변수를 선언할 때 변수명 뒤에 붙는 '$'는 해당 변수의 type이 문자열이라는 것을 나타내는 것이다.*/
+6          	INPUT CLASS$ NAME$ SCORE;
+7          	CARDS;
+12         	;
+13         	RUN;
+
+NOTE: The data set WORK.RESULT has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         PROC PRINT DATA=WORK.RESULT;
+16         RUN;
+
+NOTE: There were 4 observations read from the data set WORK.RESULT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18         PROC MEANS DATA=WORK.RESULT;
+19         	VAR SCORE;
+20         	CLASS CLASS;
+21         RUN;
+NOTE: There were 4 observations read from the data set WORK.RESULT.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+22
+23
