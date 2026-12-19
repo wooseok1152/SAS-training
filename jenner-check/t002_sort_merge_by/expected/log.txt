@@ -1,0 +1,87 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          TITLE "데이터셋의 연결(수평적 결합, 결합을 시킬 두 데이터 셋 내 데이터의 순서가 동일하지 않을 때)";
+5          DATA PAGE5;
+6          INPUT ID NAME: $14. GENDER$;
+7          CARDS
+8          ;
+9          1 HONG_KILDONG M
+10         33 SUNG_WON F
+11         17 LEE_DORYUNG M
+12         50 LEE_SUNSHIN M
+13         49 LEE_YOUNG F
+14         ;
+15         RUN;
+
+NOTE: The data set WORK.PAGE5 has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16         DATA PAGE6;
+17         INPUT ID AGE INCOME CITY$;
+18         CARDS
+19         ;
+20         49 24 14 KUNSAN
+21         17 40 14 KUNSAN
+22         33 45 16 KUNSAN
+23         65 44 27 SEOUL
+24         61 38 24 SEOUL
+25         50 55 20 KUNSAN
+26         1 34 17 KUNSAN
+27         ;
+28         RUN;
+
+NOTE: The data set WORK.PAGE6 has 7 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29         PROC SORT DATA=PAGE5;
+30         BY ID;
+31         RUN;
+NOTE: There were 5 observations read from the data set WORK.PAGE5.
+NOTE: The data set WORK.PAGE5 has 5 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+32         PROC SORT DATA=PAGE6;
+33         BY ID;
+34         RUN;
+NOTE: There were 7 observations read from the data set WORK.PAGE6.
+NOTE: The data set WORK.PAGE6 has 7 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35         DATA MERGE4;
+36         MERGE PAGE5 PAGE6;
+37         BY ID;
+38         RUN;
+
+NOTE: There were 5 observations read from the data set WORK.PAGE5.
+NOTE: There were 7 observations read from the data set WORK.PAGE6.
+NOTE: The data set WORK.MERGE4 has 7 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+39         PROC PRINT;
+40         RUN;
+
+NOTE: There were 7 observations read from the data set WORK.MERGE4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42

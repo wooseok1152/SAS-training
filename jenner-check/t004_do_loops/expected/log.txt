@@ -1,0 +1,133 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          TITLE "반복문을 실시하는 DO문(반드시 END문과 한 세트를 이뤄야한다. 파이썬의 for문과 동일하다.)";
+5          DATA do1;
+6          /*DROP문을 사용하지 않는 이상, 지표변수(DO문에 선언된 변수)도 당연히 데이터베이스 셋에 나타난다.*/
+7          DO x = 1, 3, 4, 7, 8, 9;
+8          x2 = x*x;
+9          OUTPUT;
+10         END;
+11         RUN;
+
+NOTE: The data set WORK.DO1 has 6 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+12         PROC PRINT;
+13         RUN;
+
+NOTE: There were 6 observations read from the data set WORK.DO1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         TITLE "지표변수를 활용하여 반복문을 실시하는 DO(파이썬의 range와 동일)";
+16         DATA do2;
+17         /*DROP문을 사용하지 않는 이상, 지표변수도 다연히 데이터베이스 셋에 나타난다.*/
+18         DO x = 1 TO 9;
+19         x2 = x*x;
+20         OUTPUT;
+21         END;
+22         RUN;
+
+NOTE: The data set WORK.DO2 has 9 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23         PROC PRINT;
+24         RUN;
+
+NOTE: There were 9 observations read from the data set WORK.DO2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26         TITLE "지표변수를 활용하여(TO와 BY 둘다 활용) 반복누을 실시하는 DO";
+27         DATA do3;
+28         /*DROP문을 사용하지 않는 이상, 지표변수도 다연히 데이터베이스 셋에 나타난다.*/
+29         DO x = 1 TO 15 BY 3;
+30         x2 = x**3;
+31         OUTPUT;
+32         END;
+33         RUN;
+
+NOTE: The data set WORK.DO3 has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34         PROC PRINT;
+35         RUN;
+
+NOTE: There were 5 observations read from the data set WORK.DO3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37         TITLE "DO문 중첩(이중 DO문)";
+38         DATA do4;
+39         /*DROP문을 사용하지 않는 이상, 지표변수도 다연히 데이터베이스 셋에 나타난다.*/
+40         DO x = 3, 6, 9;
+41         DO y = 2 TO 6 BY 2;
+42         xy = x*y;
+43         OUTPUT;
+44         END;
+45         END;
+46         RUN;
+
+NOTE: The data set WORK.DO4 has 9 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47         PROC PRINT;
+48         RUN;
+
+NOTE: There were 9 observations read from the data set WORK.DO4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
+50         TITLE "DO WHILE 문의 예제";
+51         DATA do5;
+52         x = 1;
+53         DO WHILE(x <= 10);
+54         x2 = x*x;
+55         OUTPUT;
+56         x = x+2;
+57         END;
+58         RUN;
+
+NOTE: The data set WORK.DO5 has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59         PROC PRINT;
+60         RUN;
+
+NOTE: There were 5 observations read from the data set WORK.DO5.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62

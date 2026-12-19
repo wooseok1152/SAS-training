@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_input_set_keep",
+  "source_file": "practice.sas",
+  "source_blob_sha": "bac12c8539a2ebb5664522a4d6891e7f48f0382e",
+  "source_commit": "a80ef2b28386a99aebec078171420c31e729c156",
+  "notes": "Fragment of practice.sas, statements unchanged; file re-encoded from CP949 to UTF-8 so the Korean titles/comments read correctly; inline CARDS data used as-is."
+}

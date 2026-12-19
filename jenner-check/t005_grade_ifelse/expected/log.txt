@@ -1,0 +1,66 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          TITLE "기초통계학 과목 점수표";
+5          DATA STATISTIC_SCORE;
+6          INPUT id mid final assignment;
+7          CARDS
+8          ;
+9          11 35 59 14
+10         12 65 78 20
+11         13 71 88 20
+12         14 56 40 16
+13         15 75 80 20
+14         16 49 45 16
+15         17 60 40 14
+16         18 80 90 20
+17         19 75 95 20
+18         20 90 95 20
+19         ;
+20         RUN;
+
+NOTE: The data set WORK.STATISTIC_SCORE has 10 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         PROC PRINT;
+22         RUN;
+
+NOTE: There were 10 observations read from the data set WORK.STATISTIC_SCORE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         TITLE "기초통계학 학점";
+25         DATA STATISTIC_GRADE;
+26         SET STATISTIC_SCORE;
+27         IF mid + final + assignment >= 190 THEN grade = "A";
+28         ELSE IF mid + final + assignment >= 170 THEN grade = "B";
+29         ELSE grade = "C";
+30         OUTPUT;
+31         KEEP grade;
+32         RUN;
+
+NOTE: There were 10 observations read from the data set WORK.STATISTIC_SCORE.
+NOTE: The data set WORK.STATISTIC_GRADE has 10 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         PROC PRINT;
+34         RUN;
+
+NOTE: There were 10 observations read from the data set WORK.STATISTIC_GRADE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35
+36

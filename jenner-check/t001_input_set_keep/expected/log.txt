@@ -1,0 +1,101 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          TITLE "문자형 자료의 입력";
+5          DATA work.one;
+6          INPUT name: $ 20. id gender $ age income 5.1;
+7          /*CARDS문에는 OUTPUT문이 내재되어 있다. OUTPUT문이 CARDS문과 함께 존재한다면, CARDS문에 내재되어 있는 OUTPUT문은 동작하지 않는다. 명시되어 있는 OUTPUT문이 동작하는 것이다.*/
+8          /*OUTPUT문이 데이터셋에 한 행을 기록하는 명령이다. 여태 기록되지 않은 데이터를 데이터셋의 한 행에 기록하는 것이다.*/
+9          CARDS;
+15         ;
+
+NOTE: The data set WORK.ONE has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16         PROC PRINT data = work.one;
+17         RUN;
+
+NOTE: There were 5 observations read from the data set WORK.ONE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         DATA work.survey;
+20         input id gender residence age q11-q14 q21-q24 q31-q34;
+21         label gender = "성별";
+22         label residence = "거주지";
+23         label age = "나이";
+24         cards;
+65         ;
+66         run;
+
+NOTE: The data set WORK.SURVEY has 40 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67         proc print data =  work.survey;
+68         run;
+
+NOTE: There were 40 observations read from the data set WORK.SURVEY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         TITLE "SET 문을 이용한 새로운 DataSet의 생성";
+71         DATA WORK.SURVEY1;
+72         /*SET문은 기존 데이터셋의 행(데이터)을 한 개씩 복사하는 것이다. 그리고 SET문에는 OUTPUT문이 내재되어 있다. 만약 OUTPUT문이 SET문과 같이 존재한다면, SET문에 내재되어 있는 OUTPUT문은 실행되지 않는다. 명시되어 있는 OUTPUT문이 실행되는 것이다.*/
+73         SET WORK.ONE;
+74         INCOME2 = INCOME*2;
+75         OUTPUT;
+76         RUN;
+
+NOTE: There were 5 observations read from the data set WORK.ONE.
+NOTE: The data set WORK.SURVEY1 has 5 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+77         PROC PRINT;
+78         RUN;
+
+NOTE: There were 5 observations read from the data set WORK.SURVEY1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         TITLE "SET 문을 이용한 새로운 DataSet의 생성 : KEEP";
+81         DATA ds3_1 (KEEP = NAME ID);
+82         SET WORK.ONE;
+83         RUN;
+
+NOTE: There were 5 observations read from the data set WORK.ONE.
+NOTE: The data set WORK.DS3_1 has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84         PROC PRINT;
+85         RUN;
+
+NOTE: There were 5 observations read from the data set WORK.DS3_1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86
+87

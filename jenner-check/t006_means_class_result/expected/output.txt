@@ -1,0 +1,23 @@
+                                                   The Jenner System             14:16 Saturday, December 19, 2026     1
+
+                                             Obs    CLASS    NAME    SCORE
+
+                                              1      A반       홍길      100
+                                              2      A반       김도       99
+                                              3      B반       고영       70
+                                              4      B반       신길       80
+
+                                                   The Jenner System             14:16 Saturday, December 19, 2026     2
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : SCORE
+
+                                N
+                  CLASS       Obs    N            Mean         Std Dev         Minimum         Maximum
+                  ------------------------------------------------------------------------------------
+                  A반            2    2      99.5000000       0.7071068      99.0000000     100.0000000
+
+                  B반            2    2      75.0000000       7.0710678      70.0000000      80.0000000
+                  ------------------------------------------------------------------------------------
+
